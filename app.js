@@ -11,7 +11,7 @@ const state = {
   lbZoom: false,
 };
 
-const authorMap = Object.fromEntries(REPORT_DATA.authors.map(a => [a.handle, a]));
+const authorMap = Object.fromEntries((REPORT_DATA.authors || []).map(a => [a.handle, a]));
 
 function formatGmt8(iso) {
   const d = new Date(iso);
@@ -59,9 +59,9 @@ function avatarHtml(handle) {
   const src = a.avatar || "";
   const fallback = avatarFallbackSvg(handle);
   if (!src) {
-    return `<img class="avatar" src="${fallback}" alt="" width="36" height="36" />`;
+    return `<img class="avatar" src="${fallback}" alt="" width="40" height="40" />`;
   }
-  return `<img class="avatar" src="${src}" alt="" width="36" height="36" onerror="this.onerror=null;this.src='${fallback}'" />`;
+  return `<img class="avatar" src="${src}" alt="" width="40" height="40" onerror="this.onerror=null;this.src='${fallback}'" />`;
 }
 
 function renderMeta() {
@@ -105,23 +105,28 @@ function renderCards() {
   root.innerHTML = REPORT_DATA.posts.map(p => {
     const a = authorMap[p.handle] || { displayName: p.handle, postCount: 1 };
     const tickersAttr = (p.tickers || []).join(" ");
+    const longBadge = p.longForm ? '<span class="badge-long">📖 長文</span>' : '';
+    const longTip = p.longForm ? '<div class="long-tip">📖 此為長文完整翻譯，建議細讀；亦可點下方連結看原文。</div>' : '';
+    const bodyClass = p.longForm ? 'long-body' : '';
+    const zhHtml = (p.zh || '').replace(/\n/g, '<br>');
     return `
 <article class="card" id="card-${p.id}" data-id="${p.id}" data-author="${p.handle}" data-tickers="${tickersAttr}" data-gmt="${p.gmt}">
   <div class="card-head">
     <div class="card-head-left">
       ${avatarHtml(p.handle)}
       <div class="name-block">
-        <strong>${p.handle}<span class="badge-count">${a.postCount}</span></strong>
+        <strong>${p.handle}<span class="badge-count">${a.postCount}</span>${longBadge}</strong>
         <span class="muted">${a.displayName || ""}</span>
       </div>
     </div>
     <span class="time-badge">${formatGmt8(p.gmt)}</span>
   </div>
   <div class="card-body">
-    <p>${p.zh}</p>
+    ${longTip}
+    <p class="${bodyClass}">${zhHtml}</p>
     ${mediaHtml(p)}
     <div class="meta-row"><span>${p.eng || ""}</span></div>
-    <div class="orig-text">${p.orig || ""}</div>
+    <div class="orig-text">${(p.orig || '').replace(/\n/g, '<br>')}</div>
     <a class="post-link" href="${p.url}" target="_blank" rel="noopener">查看原始貼文 →</a>
   </div>
 </article>`;
@@ -140,7 +145,7 @@ function renderTimeline() {
     track.innerHTML = posts.map(p => `
       <div class="tl-node" data-id="${p.id}" role="button" tabindex="0">
         <span>${formatGmt8Short(p.gmt)}</span>
-        <span class="tl-author">${p.handle}</span>
+        <span class="tl-author">${p.handle}${p.longForm ? ' 📖' : ''}</span>
       </div>`).join("");
   } else {
     const groups = {};
@@ -152,7 +157,7 @@ function renderTimeline() {
     track.innerHTML = ordered.map(h => {
       const items = groups[h].map(p => `
         <div class="tl-node" data-id="${p.id}" role="button" tabindex="0">
-          <span>${formatGmt8Short(p.gmt)}</span>
+          <span>${formatGmt8Short(p.gmt)}${p.longForm ? ' 📖' : ''}</span>
         </div>`).join("");
       return `<div class="tl-group-label">${h} · ${groups[h].length}</div>${items}`;
     }).join("");
