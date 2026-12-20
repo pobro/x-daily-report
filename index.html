@@ -1,1157 +1,490 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0f1419" id="themeColorMeta">
-<meta name="description" content="每日 X 交易作者追蹤報表 - 2026/12/19">
-<title>每日X交易作者追蹤報表 - 2026/12/19</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0d1117" />
+<title>每日 X 交易作者追蹤報表 · 2026/12/20</title>
 <style>
-  :root, [data-theme="dark"] {
-    --bg: #0f1419;
-    --card: #1a2332;
-    --text: #e7e9ea;
-    --muted: #8b98a5;
-    --accent: #1d9bf0;
-    --accent-soft: rgba(29,155,240,0.12);
-    --border: #2f3336;
-    --timeline: #38444d;
-    --badge: #1d9bf0;
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1f2630;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-soft: rgba(88, 166, 255, 0.14);
+    --warn-bg: rgba(248, 81, 73, 0.12);
+    --warn-border: rgba(248, 81, 73, 0.45);
+    --radius: 12px;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --radius: 14px;
-    --header-h: 68px;
   }
   [data-theme="light"] {
-    --bg: #f7f9f9;
-    --card: #ffffff;
-    --text: #0f1419;
-    --muted: #536471;
-    --accent: #1d9bf0;
-    --accent-soft: rgba(29,155,240,0.1);
-    --border: #eff3f4;
-    --timeline: #cfd9de;
-    --badge: #1d9bf0;
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --surface-2: #eef2f6;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #57606a;
+    --accent: #0969da;
+    --accent-soft: rgba(9, 105, 218, 0.1);
+    --warn-bg: rgba(207, 34, 46, 0.08);
+    --warn-border: rgba(207, 34, 46, 0.35);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     background: var(--bg);
     color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
     line-height: 1.6;
-    max-width: 720px;
-    margin: 0 auto;
-    padding-bottom: calc(90px + var(--safe-bottom));
-    -webkit-text-size-adjust: 100%;
-    transition: background 0.2s, color 0.2s;
+    padding-bottom: calc(48px + var(--safe-bottom));
   }
-
-  header {
-    display: grid;
-    justify-items: center;
-    gap: 4px;
-    padding: calc(14px + var(--safe-top)) 16px 12px;
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
-    position: sticky;
-    top: 0;
-    z-index: 50;
+  .wrap { max-width: 720px; margin: 0 auto; padding: 12px 14px 40px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 14px 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    position: sticky; top: calc(8px + var(--safe-top)); z-index: 20;
   }
-  header h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
-  header .date { color: var(--muted); font-size: 0.85rem; }
-  header .note { font-size: 0.75rem; color: var(--muted); text-align: center; max-width: 360px; }
-
-  .toolbar {
-    position: sticky;
-    top: calc(var(--header-h) + var(--safe-top));
-    z-index: 40;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
-    padding: 10px 12px;
-    display: grid;
-    gap: 8px;
+  .title-group h1 { margin: 0; font-size: 1.1rem; line-height: 1.3; }
+  .meta { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn, .search {
+    height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 0.85rem;
+    white-space: nowrap; flex-shrink: 0; cursor: pointer;
   }
-  .search-wrap { position: relative; }
-  .search-wrap input {
-    width: 100%;
-    padding: 11px 14px 11px 40px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 0.95rem;
-    outline: none;
+  .btn:hover { border-color: var(--accent); }
+  .btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .search { min-width: min(100%, 200px); cursor: text; flex: 1 1 160px; }
+  .section {
+    margin-top: 14px; padding: 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
   }
-  .search-wrap input:focus { border-color: var(--accent); }
-  .search-wrap input::placeholder { color: var(--muted); }
-  .search-wrap::before {
-    content: "⌕";
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--muted);
-    font-size: 1.1rem;
+  .section strong.label { display: block; margin-bottom: 6px; color: var(--accent); font-size: 0.9rem; }
+  .section p { font-size: 0.9rem; margin: 4px 0 0; }
+  .risk-banner {
+    margin-top: 12px; padding: 10px 14px; border-radius: 8px;
+    background: var(--warn-bg); border: 1px solid var(--warn-border); font-size: 0.88rem;
   }
-  .controls {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .pill {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 0.8rem;
+    white-space: nowrap; cursor: pointer;
   }
-  .controls button {
-    padding: 9px 4px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--text);
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    min-height: 38px;
-    white-space: nowrap;
+  .pill.active {
+    background: var(--accent-soft); border-color: var(--accent);
+    color: var(--accent); font-weight: 600;
   }
-  .controls button:active { opacity: 0.7; }
-  .controls button.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .filter-bar {
+    display: none; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 12px; padding: 10px 14px; border-radius: 10px;
+    background: var(--accent-soft); border: 1px solid var(--accent); font-size: 0.88rem;
   }
-  .ticker-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 0 2px;
-  }
-  .ticker-chip {
-    font-size: 0.78rem;
-    font-weight: 600;
-    padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--accent);
-    cursor: pointer;
-    user-select: none;
-  }
-  .ticker-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .ticker-chip .cnt { font-weight: 400; opacity: 0.8; margin-left: 3px; }
-
-  .toc {
-    margin: 12px 12px 0;
-    background: var(--card);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-  .toc summary {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    padding: 14px 16px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
-    list-style: none;
-  }
-  .toc summary::-webkit-details-marker { display: none; }
-  .toc summary::after { content: "▼"; font-size: 0.7rem; color: var(--muted); }
-  .toc[open] summary::after { content: "▲"; }
-  .toc-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    gap: 2px 4px;
-    padding: 0 10px 12px;
-    max-height: 220px;
-    overflow-y: auto;
-  }
-  .toc-links a {
-    color: var(--accent);
-    font-size: 0.8rem;
-    text-decoration: none;
-    padding: 8px 10px;
-    border-radius: 8px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .toc-links a:active { background: var(--accent-soft); }
-
-  .summaries {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin: 12px;
-  }
-  @media (min-width: 560px) {
-    .summaries { grid-template-columns: 1fr 1fr; }
-  }
-  .summary-card {
-    background: var(--card);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    padding: 14px 16px;
-  }
-  .summary-card h3 { font-size: 0.9rem; color: var(--accent); margin-bottom: 8px; }
-  .summary-card ul { padding-left: 18px; font-size: 0.88rem; }
-  .summary-card li { margin-bottom: 5px; }
-
-  /* ===== Timeline layout ===== */
-  .feed {
-    position: relative;
-    margin: 8px 12px 0;
-    padding-left: 28px;
-  }
-  .feed::before {
-    content: "";
-    position: absolute;
-    left: 9px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: var(--timeline);
-    border-radius: 2px;
-  }
-
-  .account {
-    position: relative;
-    margin: 0 0 14px 0;
-    background: var(--card);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    overflow: hidden;
-  }
-  .account.hidden { display: none; }
-
-  /* timeline dot */
-  .account::before {
-    content: "";
-    position: absolute;
-    left: -23px;
-    top: 22px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--bg);
-    z-index: 2;
-    box-shadow: 0 0 0 2px var(--accent-soft);
-  }
-  .account[open]::before {
-    background: var(--badge);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-
-  .account > summary {
-    display: grid;
-    grid-template-columns: 44px 1fr auto;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    cursor: pointer;
-    list-style: none;
-    background: var(--accent-soft);
-    user-select: none;
-  }
-  .account > summary::-webkit-details-marker { display: none; }
-  .account > summary::after {
-    content: "▼";
-    font-size: 0.7rem;
-    color: var(--muted);
-    grid-column: 3;
-  }
-  .account[open] > summary::after { content: "▲"; }
-  .account > summary img {
-    width: 44px; height: 44px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: var(--border);
-  }
-  .account > summary .info { min-width: 0; }
-  .account > summary h2 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: var(--badge);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-  .account > summary .handle { color: var(--accent); font-size: 0.78rem; }
-  .account > summary .count { font-size: 0.72rem; color: var(--muted); }
-
-  .post { padding: 14px; border-top: 1px solid var(--border); position: relative; }
-  .post.hidden { display: none; }
-  .post-time-rail {
-    display: none;
-  }
-  @media (min-width: 480px) {
-    .post-time-rail {
-      display: block;
-      position: absolute;
-      right: 12px;
-      top: 14px;
-      font-size: 0.7rem;
-      color: var(--muted);
-      background: var(--bg);
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-  }
-  .post-meta {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.75rem;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-  .post-meta .stats {
-    text-align: right;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .post-content {
-    font-size: 0.95rem;
-    word-break: break-word;
-    margin-bottom: 6px;
-  }
-  .post-content .original {
-    color: var(--muted);
-    font-size: 0.8rem;
-    margin-top: 8px;
-    padding: 8px 10px;
-    background: rgba(0,0,0,0.15);
-    border-radius: 8px;
-    border-left: 3px solid var(--border);
-    display: none;
-  }
-  [data-theme="light"] .post-content .original { background: rgba(0,0,0,0.04); }
-  body.show-original .post-content .original { display: block; }
-
-  .longform {
-    margin-top: 8px;
-    padding: 12px;
-    background: var(--accent-soft);
-    border-radius: 10px;
-    border-left: 3px solid var(--accent);
-    font-size: 0.88rem;
-  }
-  .longform h4 {
-    font-size: 0.85rem;
-    color: var(--accent);
-    margin-bottom: 6px;
-  }
-
-  .tk {
-    color: var(--accent);
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-  }
-  .tk:hover { text-decoration: underline; }
-
-  .media {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 4px;
-    margin-top: 8px;
-  }
-  .media:has(> :only-child) { grid-template-columns: 1fr; }
-  .media img, .media video {
-    width: 100%;
-    border-radius: 8px;
-    max-height: 320px;
-    object-fit: cover;
-    background: #000;
-  }
-  .post-link {
-    display: inline-block;
-    margin-top: 6px;
-    font-size: 0.8rem;
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  .empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--muted);
-    font-size: 0.95rem;
-    display: none;
-  }
-  .empty-state.show { display: block; }
-
+  .filter-bar.show { display: flex; }
   .stats-bar {
-    margin: 12px 12px 0;
-    padding: 10px 14px;
-    background: var(--card);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    font-size: 0.82rem;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    justify-content: center;
+    margin-top: 12px; padding: 10px 14px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 0.82rem; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center;
   }
   .stats-bar strong { color: var(--text); }
-
-  .back-top {
-    position: fixed;
-    right: 16px;
-    bottom: calc(20px + var(--safe-bottom));
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    font-size: 1.25rem;
-    cursor: pointer;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-    z-index: 100;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  .cards { display: grid; gap: 12px; margin-top: 14px; }
+  .card {
+    padding: 14px 16px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
   }
-  .back-top.show { opacity: 1; pointer-events: auto; }
-
-  footer {
-    text-align: center;
-    padding: 28px 16px;
-    font-size: 0.75rem;
-    color: var(--muted);
-    line-height: 1.7;
+  .card.hidden { display: none; }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; align-items: baseline;
   }
-
-  /* day markers on timeline */
-  .day-marker {
-    position: relative;
-    margin: 18px 0 10px -28px;
-    padding-left: 28px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--muted);
+  .card-head .muted { color: var(--muted); font-size: 0.8rem; margin-left: 6px; }
+  .time-badge { color: var(--muted); font-size: 0.8rem; }
+  .card-body p { font-size: 0.95rem; word-break: break-word; }
+  .meta-row { margin-top: 8px; font-size: 0.78rem; color: var(--muted); }
+  .orig-text {
+    display: none; margin-top: 10px; padding: 10px 12px;
+    border-left: 3px solid var(--accent); background: var(--surface-2); font-size: 0.85rem; color: var(--muted);
   }
-  .day-marker::before {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--muted);
-    border: 2px solid var(--bg);
+  .card.show-orig .orig-text { display: block; }
+  .card.collapsed .card-body { display: none; }
+  .media {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 4px; margin-top: 10px; border-radius: 8px; overflow: hidden;
   }
+  .media:has(> :only-child) { grid-template-columns: 1fr; }
+  .media img { width: 100%; max-height: 280px; object-fit: contain; background: #000; display: block; }
+  .post-link { display: inline-block; margin-top: 8px; font-size: 0.85rem; color: var(--accent); text-decoration: none; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 0.78rem; text-align: center; line-height: 1.7; }
+  .empty-state { display: none; text-align: center; padding: 32px; color: var(--muted); }
+  .empty-state.show { display: block; }
 </style>
 </head>
 <body>
-<header>
-  <h1>每日 X 交易作者追蹤報表</h1>
-  <div class="date">2026/12/19（六）｜過去 24 小時</div>
-  <div class="note">僅顯示有發文帳號 · 台灣繁體 · 可加入主畫面當 App</div>
-</header>
+<div class="wrap">
+  <header class="topbar">
+    <div class="title-group">
+      <h1>每日 X 交易作者追蹤報表</h1>
+      <div class="meta" id="reportMeta">2026/12/20（日）｜過去約 24–36 小時 · 時間已換算 GMT+8</div>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="search" placeholder="搜尋標的、作者或關鍵字…" autocomplete="off" />
+      <button class="btn" id="expandAllBtn" type="button">全部展開</button>
+      <button class="btn" id="collapseAllBtn" type="button">全部收合</button>
+      <button class="btn" id="toggleOrigBtn" type="button">顯示原文</button>
+      <button class="btn" id="themeBtn" type="button">淺色</button>
+    </div>
+  </header>
 
-<div class="toolbar">
-  <div class="search-wrap">
-    <input type="search" id="searchInput" placeholder="搜尋帳號、關鍵字、$標的…" autocomplete="off" enterkeyhint="search">
-  </div>
-  <div class="controls">
-    <button type="button" id="btnExpand">全部展開</button>
-    <button type="button" id="btnCollapse">全部收合</button>
-    <button type="button" id="btnOriginal">顯示原文</button>
-    <button type="button" id="btnTheme">淺色</button>
-  </div>
-  <div class="ticker-bar" id="tickerBar"></div>
-</div>
+  <section class="section">
+    <strong class="label">📌 焦點摘要</strong>
+    <p>週末氣氛偏「整理與準備」：廣度（$MMTW/$NDTW）顯示短線新增多單優勢有限；成長股有人開始布局 2027；紀律與部位計算被反覆強調。熱門標的延續 $ANT、$QQQ、$PLTR、$SPCX 等。</p>
+    <div class="risk-banner">
+      <strong>風控／異常警示：</strong>留意中概與投機股停牌／急跌風險（如 $TANH、$NCTY、$CNEY）；指數連漲後勿追高無停損的加碼。
+    </div>
+    <div class="pills" id="tickerPills">
+      <button class="pill" data-filter-type="ticker" data-value="$ANT">$ANT 6</button>
+      <button class="pill" data-filter-type="ticker" data-value="$SPCX">$SPCX 4</button>
+      <button class="pill" data-filter-type="ticker" data-value="$MMTW">$MMTW 2</button>
+      <button class="pill" data-filter-type="ticker" data-value="$NDTW">$NDTW 2</button>
+      <button class="pill" data-filter-type="ticker" data-value="$QQQ">$QQQ</button>
+      <button class="pill" data-filter-type="ticker" data-value="$PLTR">$PLTR</button>
+    </div>
+    <div class="pills" id="authorPills" style="margin-top:8px">
+      <button class="pill" data-filter-type="author" data-value="@jfsrev">@jfsrev</button>
+      <button class="pill" data-filter-type="author" data-value="@samuraipips358">@samuraipips358</button>
+      <button class="pill" data-filter-type="author" data-value="@LeifSoreide">@LeifSoreide</button>
+      <button class="pill" data-filter-type="author" data-value="@MisterLowRisk">@MisterLowRisk</button>
+      <button class="pill" data-filter-type="author" data-value="@BigWaveChartist">@BigWaveChartist</button>
+      <button class="pill" data-filter-type="author" data-value="@mwebster1971">@mwebster1971</button>
+      <button class="pill" data-filter-type="author" data-value="@TCMLLC">@TCMLLC</button>
+      <button class="pill" data-filter-type="author" data-value="@AsymTrading">@AsymTrading</button>
+      <button class="pill" data-filter-type="author" data-value="@InvestorsLive">@InvestorsLive</button>
+    </div>
+  </section>
 
-<div class="stats-bar">
-  <span>有發文帳號 <strong id="statAccounts">0</strong></span>
-  <span>貼文數 <strong id="statPosts">0</strong></span>
-  <span>目前顯示 <strong id="statVisible">0</strong></span>
-</div>
+  <div class="filter-bar" id="filterBar">
+    <span id="filterSummary">目前篩選中：</span>
+    <button class="btn" id="clearFilterBtn" type="button">清除篩選</button>
+  </div>
 
-<details class="toc" open>
-  <summary>快速導覽</summary>
-  <div class="toc-links">
-    <a href="#mwebster1971">@mwebster1971</a>
-    <a href="#GregDuncan_">@GregDuncan_</a>
-    <a href="#CiovaccoCapital">@CiovaccoCapital</a>
-    <a href="#LukeGromen">@LukeGromen</a>
-    <a href="#samuraipips358">@samuraipips358</a>
-    <a href="#AT09_Trader">@AT09_Trader</a>
-    <a href="#FranVezz">@FranVezz</a>
-    <a href="#TCMLLC">@TCMLLC</a>
-    <a href="#InvestorsLive">@InvestorsLive</a>
-    <a href="#DanZanger">@DanZanger</a>
-    <a href="#alphatrends">@alphatrends</a>
-    <a href="#markminervini">@markminervini</a>
-    <a href="#MebFaber">@MebFaber</a>
-    <a href="#steenbab">@steenbab</a>
-    <a href="#AbaneChan">@AbaneChan</a>
-    <a href="#AsymTrading">@AsymTrading</a>
-    <a href="#Covel">@Covel</a>
-    <a href="#Kinfo">@Kinfo</a>
+  <div class="stats-bar">
+    <span>有發文帳號 <strong id="statAccounts">17</strong></span>
+    <span>貼文數 <strong id="statPosts">22</strong></span>
+    <span>目前顯示 <strong id="statVisible">22</strong></span>
   </div>
-</details>
 
-<section class="summaries">
-  <div class="summary-card">
-    <h3>📌 今日重點觀察</h3>
-    <ul>
-      <li><strong class="tk" data-tk="ANT">$ANT</strong> 為今日最熱門標的，多位作者提及強勢上漲與高 ATR，並關注 QQQ 納入權重。</li>
-      <li>科技與成長股本週相對強勢，<strong class="tk" data-tk="QQQ">$QQQ</strong> 逼近阻力，需觀察消化或回落。</li>
-      <li>多數作者強調年底低流動性、不必每天交易，保持紀律與風險控制。</li>
-      <li>市場廣度未連續出現 80% 上漲日，部分作者保持謹慎。</li>
-    </ul>
-  </div>
-  <div class="summary-card">
-    <h3>📊 熱門標的 / 族群 / 傾向</h3>
-    <ul>
-      <li><strong>標的</strong>：<span class="tk" data-tk="ANT">$ANT</span>、<span class="tk" data-tk="AMD">$AMD</span>、<span class="tk" data-tk="PANW">$PANW</span>、<span class="tk" data-tk="SPCX">$SPCX</span>、<span class="tk" data-tk="QQQ">$QQQ</span>、<span class="tk" data-tk="SPY">$SPY</span></li>
-      <li><strong>族群</strong>：AI / 科技成長、半導體、高動能個股</li>
-      <li><strong>傾向</strong>：偏多觀察（尤其強勢個股），整體指數接近阻力 → 短線中性偏謹慎</li>
-    </ul>
-  </div>
-</section>
+  <div class="empty-state" id="emptyState">找不到符合條件的貼文，請清除篩選或換關鍵字。</div>
 
-<div class="empty-state" id="emptyState">找不到符合條件的貼文，試試其他關鍵字或清除篩選。</div>
-
-<div class="feed" id="feed">
-
-<div class="day-marker">12/19 週六（今日）</div>
-
-<details class="account" id="mwebster1971" open data-handle="mwebster1971 mike webster" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/2049455417215123456/nql0lW57.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Mike Webster <span class="badge">2</span></h2>
-      <div class="handle">@mwebster1971</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="盡可能不聽別人對股票的意見 自己得出結論 homework 2026 市場">
-    <div class="post-time-rail">03:46</div>
-    <div class="post-meta"><span>12/19 03:46 GMT</span><span class="stats">♥ 0 · ↻ 0</span></div>
-    <div class="post-content">
-      盡可能不聽別人對股票的意見。雖然 X 上有很多我喜歡的朋友，但我只看他們非股票相關的貼文。我最喜歡的其實是狗狗照片。我一直喜歡自己得出結論，這是我進步的唯一方式。如果我只是跟著別人進場，就學不到東西。
-      <div class="original">Well, not sure you’ll find my answer helpful…but since you asked. I do everything possible to not listen to anyone else about stocks...</div>
-    </div>
-    <a class="post-link" href="https://x.com/mwebster1971/status/2134133325468139963" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="homework 日期 2026 市場最終看法">
-    <div class="post-time-rail">03:22</div>
-    <div class="post-meta"><span>12/19 03:22 GMT</span><span class="stats">♥ 25 · ↻ 3 · 👁 1.1K</span></div>
-    <div class="post-content">
-      給想做功課的人：這是日期清單。<br>我對 2026 市場的最終看法 🍀 強烈建議做 HOMEWORK 作業，會很有幫助。
-      <div class="original">For those who want to do the homework...here are the dates... My final take on the market of 2026🍀</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ3xWsFbkAASm57.png" alt="homework dates" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/mwebster1971/status/2134127232062980109" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="CiovaccoCapital" open data-handle="ciovaccocapital chris ciovacco" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1785262158/Headshot_387_x_387.png" alt="" loading="lazy">
-    <div class="info">
-      <h2>Chris Ciovacco <span class="badge">2</span></h2>
-      <div class="handle">@CiovaccoCapital</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="coming soon 即將推出">
-    <div class="post-time-rail">02:41</div>
-    <div class="post-meta"><span>12/19 02:41 GMT</span><span class="stats">♥ 18 · 👁 1.9K</span></div>
-    <div class="post-content">
-      即將推出...
-      <div class="original">Coming soon...</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ3n3cTWAAAcPue.png" alt="coming soon" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/CiovaccoCapital/status/2134116759531573421" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="breadth 廣度 NYSE 80% up day 上漲日">
-    <div class="post-time-rail">21:27</div>
-    <div class="post-meta"><span>12/18 21:27 GMT</span><span class="stats">♥ 51 · ↻ 1 · 👁 3.9K</span></div>
-    <div class="post-content">
-      廣度：收盤後初步讀數 NYSE 上漲日約 74–75%。若如此，我們沒有連續兩個 80% 上漲日。今晚影片會再說明。
-      <div class="original">Breadth: Early post-close read is a 74% or 75% NYSE up day. If so, we did not get back to back 80% up days. More in tonight's video.</div>
-    </div>
-    <a class="post-link" href="https://x.com/CiovaccoCapital/status/2134037904166912208" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="LukeGromen" data-handle="lukegromen luke gromen" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1324915316359639040/CHzzcMuI.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Luke Gromen <span class="badge">1</span></h2>
-      <div class="handle">@LukeGromen</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="柴火 足球 酒 cold night football">
-    <div class="post-time-rail">01:08</div>
-    <div class="post-meta"><span>12/19 01:08 GMT</span><span class="stats">♥ 659 · ↻ 4 · 👁 20K</span></div>
-    <div class="post-content">
-      柴火爐生了火，冷夜裡與太太一起看美式足球、喝杯酒。
-      <div class="original">Got a fire going in the wood-burning stove; time to settle in on a cold night to watch some football with Mrs. FFTT and a glass of wine.</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ3SnwnWMAAqLXd.jpg" alt="fire" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/LukeGromen/status/2134093383626879147" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="samuraipips358" open data-handle="samuraipips358 yumi probabilistic" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1802577314372628480/fZQnMAj9.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Yumi | Probabilistic Trader <span class="badge">1</span></h2>
-      <div class="handle">@samuraipips358</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="猶豫下單 進場 自動化 例行程序 execute routine stop order">
-    <div class="post-time-rail">00:54</div>
-    <div class="post-meta"><span>12/19 00:54 GMT</span><span class="stats">♥ 37 · ↻ 6 · 👁 1.8K</span></div>
-    <div class="post-content">
-      給猶豫下單的人：我也曾長期掙扎。最後解決方法是把進場例行程序練到自動化——檢查條件、掛停損單、設取消警報、關掉圖表。重複到不用思考就能完美執行，問題就不會出現。
-      <div class="original">To those of you who hesitate to enter a trade. I struggled with this for a long time, too. ... Get to the point where you can execute the entire process perfectly without having to think about it.</div>
-    </div>
-    <a class="post-link" href="https://x.com/samuraipips358/status/2134089832800411773" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="MebFaber" open data-handle="mebfaber meb faber" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/2082962112713023488/FYjpL8y1.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Meb Faber <span class="badge">2</span></h2>
-      <div class="handle">@MebFaber</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="客戶報酬率 private wealth 5% MSCI">
-    <div class="post-time-rail">01:55</div>
-    <div class="post-meta"><span>12/19 01:55 GMT</span><span class="stats">♥ 10 · ↻ 4 · 👁 4.2K</span></div>
-    <div class="post-content">
-      我懷疑大多數客戶根本不知道自己的報酬率是多少。過去五年超過一半的穩健成長型投資組合年化報酬不到 5%（扣費後），而同期 MSCI World 年化約 10.6%。
-      <div class="original">I doubt most clients have any idea what their returns are. ... More than half of these steady growth portfolios returned less than 5 per cent annualised growth over five years, after fees...</div>
-    </div>
-    <a class="post-link" href="https://x.com/MebFaber/status/2134105320490463588" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="深度價值 deep value S&P 跑贏">
-    <div class="post-time-rail">20:28</div>
-    <div class="post-meta"><span>12/18 20:28 GMT</span><span class="stats">♥ 46 · ↻ 6 · 👁 5.8K</span></div>
-    <div class="post-content">
-      你看到圖表右側那個小小的上揚了嗎？那是全球深度價值在過去兩年跑贏 S&P 50 個百分點...
-      <div class="original">You see that tiny little uptick on the right side of the chart? That's global deep value outperforming the S&P by 50 percentage points over the last two years...</div>
-    </div>
-    <a class="post-link" href="https://x.com/MebFaber/status/2134023118658425255" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<div class="day-marker">12/18 週五</div>
-
-<details class="account" id="AT09_Trader" open data-handle="at09_trader alex temiz" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/986579178731524096/E5h5YaFe.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>AT09 (Alex Temiz) <span class="badge">2</span></h2>
-      <div class="handle">@AT09_Trader</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="$ANT IPO 強勢 交易機會">
-    <div class="post-time-rail">20:59</div>
-    <div class="post-meta"><span>12/18 20:59 GMT</span><span class="stats">♥ 49 · 👁 3.0K</span></div>
-    <div class="post-content">
-      <span class="tk" data-tk="ANT">$ANT</span> 是我近期看過表現最好的 IPO 之一。恭喜他們。很快會有不錯的交易機會出現。
-      <div class="original">$ANT has been the best performing IPO I've seen in a while. Congrats to them. Awesome trade opportunity setting up soon though</div>
-    </div>
-    <a class="post-link" href="https://x.com/AT09_Trader/status/2134030936287392238" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="$ANT $WIMI 獲利 850 做空 short profit">
-    <div class="post-time-rail">20:48</div>
-    <div class="post-meta"><span>12/18 20:48 GMT</span><span class="stats">♥ 4 · 👁 1.6K</span></div>
-    <div class="post-content">
-      今早獲利 $850.76。市場安靜，我遵守計畫、控制倉位，拿了穩健的贏。<br><span class="tk" data-tk="ANT">$ANT</span> 做空獲利約 $310；<span class="tk" data-tk="WIMI">$WIMI</span> 反彈做空獲利約 $541。<br>主要教訓：不要加碼虧損單、先鎖住緩衝、當股票持續強勢時保守操作。
-      <div class="original">$850.76 profit this morning. ... Main lesson: don't add to a loser, lock in a cushion, and play it safe when a stock stays strong.</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ2Wao4WcAEpvQc.jpg" alt="P&L" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/AT09_Trader/status/2134028132525195537" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="FranVezz" open data-handle="franvezz francesco" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1582533767377436673/yXSy3CPz.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Francesco <span class="badge">1</span></h2>
-      <div class="handle">@FranVezz</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="$QQQ 阻力 resistance 科技 成長 週末">
-    <div class="post-time-rail">21:12</div>
-    <div class="post-meta"><span>12/18 21:12 GMT</span><span class="stats">♥ 45 · 👁 3.1K</span></div>
-    <div class="post-content">
-      祝大家週末愉快！市場給了我們一些樂觀的理由。本週科技與成長股領漲，表現不錯。<br><span class="tk" data-tk="QQQ">$QQQ</span> 現在正好卡在阻力區，我完全專注在觀察它的反應。如果要翻轉，可能就在這裡發生。緊湊有序的消化與回填，下週可能會出現多個設定；若突破就是全面啟動。反之大拒絕則會讓我轉空。一天一天看圖表，信任眼前所見。
-      <div class="original">Have a great weekend! ... $QQQ is now smack into resistance, so I'm completely focused on monitoring this reaction. ...</div>
-    </div>
-    <a class="post-link" href="https://x.com/FranVezz/status/2134034126705443125" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="TCMLLC" open data-handle="tcmlcc jt" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/2048652036963704832/7cY5HKa6.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>JT <span class="badge">2</span></h2>
-      <div class="handle">@TCMLLC</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="$ANT ATR 旗形 fib high tight flag">
-    <div class="post-time-rail">21:09</div>
-    <div class="post-meta"><span>12/18 21:09 GMT</span><span class="stats">♥ 3 · 👁 1.4K</span></div>
-    <div class="post-content">
-      <span class="tk" data-tk="ANT">$ANT</span> 達到 155% ATR 最高點，收盤仍有 147% ATR。高緊密旗形從底部起來，旗桿 fib 我們用 73.85 到 128.27，今天突破所有延伸，加速收盤穿越 -38.2% 到 -50% 水準。
-      <div class="original">$ANT 155% ATR HOD and closed at 147% ATR. The high tight flag up off the bottom had a flag pole fib set we've been using 73.85 to 128.27...</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ2cC6WWUAAT87D.png" alt="ANT chart" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/TCMLLC/status/2134033437023428895" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="$ANT $QQQ 權重 inclusion weight">
-    <div class="post-time-rail">20:15</div>
-    <div class="post-meta"><span>12/18 20:15 GMT</span><span class="stats">♥ 1 · 👁 2.2K</span></div>
-    <div class="post-content">
-      以目前市值來看，我估計 <span class="tk" data-tk="ANT">$ANT</span> 初始納入 <span class="tk" data-tk="QQQ">$QQQ</span> 的權重會落在 1.5–2% 左右。
-      <div class="original">Given the current market cap I would venture to say the initial sizing ends up more in the 1.5-2% range to start for $ANT inclusion into $QQQ</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ2PRm0XAAA_BMi.png" alt="QQQ weight" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/TCMLLC/status/2134019645686608269" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="InvestorsLive" open data-handle="investorslive nathan michaud" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1810815034446282752/yZDTLudt.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Nathan Michaud <span class="badge">2</span></h2>
-      <div class="handle">@InvestorsLive</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="$ANT overshoot 超調">
-    <div class="post-time-rail">20:59</div>
-    <div class="post-meta"><span>12/18 20:59 GMT</span><span class="stats">♥ 30 · ↻ 2 · 👁 7.1K</span></div>
-    <div class="post-content">
-      <span class="tk" data-tk="ANT">$ANT</span> 超調進行中 ✅
-      <div class="original">Overshoot underway $ANT ✅️</div>
-    </div>
-    <a class="post-link" href="https://x.com/InvestorsLive/status/2134030774248636828" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="halted 停牌 $TANH $NCTY $FFTT crackdown">
-    <div class="post-time-rail">16:40</div>
-    <div class="post-meta"><span>12/18 16:40 GMT</span><span class="stats">♥ 11 · 👁 5.9K</span></div>
-    <div class="post-content">
-      第三、第四檔被停牌：<span class="tk" data-tk="TANH">$TANH</span>、<span class="tk" data-tk="NCTY">$NCTY</span>，以及 <span class="tk" data-tk="FFTT">$FFTT</span> 報價暴跌 90%。全面加強監管。
-      <div class="original">3rd and 4th halted $TANH $NCTY and $FFTT quoting 90% lower. Crackdown galore.</div>
-    </div>
-    <a class="post-link" href="https://x.com/InvestorsLive/status/2133965672669450679" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="DanZanger" open data-handle="danzanger dan zanger" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/283993488/twitter-avatar.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Dan Zanger <span class="badge">1</span></h2>
-      <div class="handle">@DanZanger</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="$ANT $AMD $PANW $APP 永不離開市場">
-    <div class="post-time-rail">17:39</div>
-    <div class="post-meta"><span>12/18 17:39 GMT</span><span class="stats">♥ 641 · ↻ 30 · 👁 32K</span></div>
-    <div class="post-content">
-      這波走勢正是為什麼你永遠不能離開市場的原因。<span class="tk" data-tk="ANT">$ANT</span>、<span class="tk" data-tk="AMD">$AMD</span>、<span class="tk" data-tk="PANW">$PANW</span>、<span class="tk" data-tk="APP">$APP</span> 等股票都有很好的獲利。
-      <div class="original">This move is exactly why you can NEVER leave the market. Very good gains in ANT, AMD, PANW, APP and others.</div>
-    </div>
-    <a class="post-link" href="https://x.com/DanZanger/status/2133980474049802288" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="alphatrends" open data-handle="alphatrends brian shannon" data-posts="2">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1012525576127578117/cH48Dagy.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Brian Shannon, CMT <span class="badge">2</span></h2>
-      <div class="handle">@alphatrends</div>
-      <div class="count">過去 24 小時 2 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="週末分析 $SPY $QQQ $SMH bitcoin $GLD">
-    <div class="post-time-rail">23:58</div>
-    <div class="post-meta"><span>12/18 23:58 GMT</span><span class="stats">♥ 37 · 👁 10K</span></div>
-    <div class="post-content">
-      股票市場、#Bitcoin 與 <span class="tk" data-tk="GLD">$GLD</span> 分析（截至 12/18/26 週末）<br><span class="tk" data-tk="SPY">$SPY</span> <span class="tk" data-tk="QQQ">$QQQ</span> <span class="tk" data-tk="SMH">$SMH</span> <span class="tk" data-tk="IWM">$IWM</span> 等
-      <div class="original">Stock Market, #Bitcoin & $GLD Analysis for Week Ending 12/18/26</div>
-    </div>
-    <a class="post-link" href="https://x.com/alphatrends/status/2134075821107368271" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-  <div class="post" data-text="$SPY 減碼 VWAP 低風險進場">
-    <div class="post-time-rail">19:54</div>
-    <div class="post-meta"><span>12/18 19:54 GMT</span><span class="stats">♥ 108 · ↻ 4 · 👁 17K</span></div>
-    <div class="post-content">
-      市場行為完全符合昨晚訂閱者影片所描述的 <span class="tk" data-tk="SPY">$SPY</span>。在藍色箭頭處減碼 1/4 後，目前仍持有 3/4 部位。低風險進場技巧。
-      <div class="original">The market behaved EXACTLY as outlined in last nights subscriber video $SPY holding 3/4 position after taking 1/4 off at blue arrow low risk entry techniques</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ2Kuf-bAAAskyB.jpg" alt="SPY chart" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/alphatrends/status/2134014470485938398" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="markminervini" open data-handle="markminervini mark minervini" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1537118279667425281/0AxLCNg4.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Mark Minervini <span class="badge">1</span></h2>
-      <div class="handle">@markminervini</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="follow through day 成交量 NYSE Nasdaq">
-    <div class="post-time-rail">21:50</div>
-    <div class="post-meta"><span>12/18 21:50 GMT</span><span class="stats">♥ 11 · 👁 1.6K</span></div>
-    <div class="post-content">
-      使用 NYSE 與 Nasdaq，昨天並非 follow-through day。兩大交易所成交量都低於前一日。
-      <div class="original">Using the NYSE and Nasdaq, yesterday was NOT a follow through day. Volume on both exchanges was lower than the previous day.</div>
-    </div>
-    <a class="post-link" href="https://x.com/markminervini/status/2134043774560952371" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="steenbab" open data-handle="steenbab brett steenbarger" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/429210148230295552/bWBtk4yt.jpeg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Brett Steenbarger <span class="badge">1</span></h2>
-      <div class="handle">@steenbab</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="誰在市場 機會 tracking who is in the market">
-    <div class="post-time-rail">22:48</div>
-    <div class="post-meta"><span>12/18 22:48 GMT</span><span class="stats">♥ 8 · 👁 2.0K</span></div>
-    <div class="post-content">
-      追蹤誰在市場中，可以告訴我們很多市場將如何移動。
-      <div class="original">Tracking who is in the market can tell us a lot about how the market will move...</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ2yoQQWgAE90EJ.png" alt="traderfeed" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/steenbab/status/2134058221950116333" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="AsymTrading" open data-handle="asymtrading" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1706459213763932160/n_4bSjoK.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Dr. AsymTrading <span class="badge">1</span></h2>
-      <div class="handle">@AsymTrading</div>
-      <div class="count">過去 24 小時 1 則（長文）</div>
-    </div>
-  </summary>
-  <div class="post" data-text="article 長文 breakout momentum ADR KK KQ">
-    <div class="post-time-rail">18:00</div>
-    <div class="post-meta"><span>12/18 18:00 GMT</span><span class="stats">♥ 34 · ↻ 3 · 👁 2.7K</span></div>
-    <div class="post-content">
-      發布了一篇長文分析（X Article）。
-      <div class="longform">
-        <h4>📄 長文摘要（翻譯）</h4>
-        <p>這篇文章聚焦在<strong>高 ADR、高動能股票</strong>的突破交易方法。作者強調從「更高的低點 + 收窄整理區間」尋找進場機會，並以 KK／KQ 等經典模式作為參考框架。</p>
-        <p>核心觀點：在年底低流動性環境下，更應專注於<strong>真正有動能的標的</strong>，而不是每天硬找交易。成功交易者會耐心等待設定出現，而不是強迫自己進場。</p>
-        <p style="margin-top:6px;opacity:0.8">（原文為 X 長文格式，完整內容請點下方連結閱讀）</p>
+  <main class="cards" id="cardsContainer">
+    <article class="card" data-author="@samuraipips358" data-tickers="" data-gmt="2026-12-20T08:54:00Z">
+      <div class="card-head"><div><strong>@samuraipips358</strong> <span class="muted">Yumi | Probabilistic Trader</span></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>太多人不會算部位大小。「照規則算出來覺得太小」——跟什麼比？跟你習慣的倉位比。若以前太大，正確的大小本來就會覺得不對。部位是依策略績效計算，不是依恐懼或信心加減。</p>
+        <div class="meta-row"><span>♥ 9 · ↻ 3 · 👁 1.1K</span></div>
+        <div class="orig-text">Far too many people do not know how to calculate their position size... Position size is calculated based on your strategy's performance...</div>
+        <a class="post-link" href="https://x.com/samuraipips358/status/2134573016763785347" target="_blank" rel="noopener">查看原始貼文 →</a>
       </div>
-      <div class="original">https://x.com/i/article/2133984551684702210</div>
-    </div>
-    <a class="post-link" href="https://x.com/AsymTrading/status/2133985731450130842" target="_blank" rel="noopener">查看原始長文 →</a>
-  </div>
-</details>
+    </article>
+    <article class="card" data-author="@jfsrev" data-tickers="$MMTW $NDTW $XLK $RSPT $MMFI $NDFI" data-gmt="2026-12-20T08:26:47Z">
+      <div class="card-head"><div><strong>@jfsrev</strong> <span class="muted">Jeff Sun, CFTe</span></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>市場廣度顯示下週新開多單優勢有限。$MMTW、$NDTW 搭配 $MMFI/$NDFI 可協助判斷超賣反彈或相對強勢突破；本週 $XLK/$RSPT 領漲。已連漲三個交易日，以日低停損加碼的勝率較差。有時優勢在於「知道何時不加風險」。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ93ifKawAE8suZ.jpg" alt="" loading="lazy" /><img src="https://pbs.twimg.com/media/HZ93soIbUAA5O14.jpg" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 37 · ↻ 3 · 👁 3.3K</span></div>
+        <div class="orig-text">Market Breadth Suggests Little Edge in Initiating New Long Positions Next Week...</div>
+        <a class="post-link" href="https://x.com/jfsrev/status/2134566169004663116" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@MisterLowRisk" data-tickers="" data-gmt="2026-12-20T08:19:13Z">
+      <div class="card-head"><div><strong>@MisterLowRisk</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>今日推薦收聽（附圖）。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ9-34TXcAAUu8_.png" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 6 · 👁 897</span></div>
+        <div class="orig-text">Todays listen... https://www.youtube.com/watch?v=Oj11Nn6UmtY</div>
+        <a class="post-link" href="https://x.com/MisterLowRisk/status/2134564263704367452" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@USICOfficial" data-tickers="" data-gmt="2026-12-20T06:31:05Z">
+      <div class="card-head"><div><strong>@USICOfficial</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>新一集播客已上線，討論未來 AI 贏家與輸家。</p>
+        <div class="meta-row"><span>♥ 20 · ↻ 2 · 👁 5.4K</span></div>
+        <div class="orig-text">We just did another excellent podcast... discussion about future AI winners and losers.</div>
+        <a class="post-link" href="https://x.com/USICOfficial/status/2134537051605447078" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@samuraipips358" data-tickers="" data-gmt="2026-12-20T04:56:00Z">
+      <div class="card-head"><div><strong>@samuraipips358</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>讓獲利奔跑甚至比砍損更痛苦。問題往往不是情緒控管，而是沒有清楚定義出場條件、也沒有用大樣本驗證規則。</p>
+        <div class="meta-row"><span>♥ 61 · ↻ 12 · 👁 3.1K</span></div>
+        <div class="orig-text">Letting your profits run is even more painful than cutting your losses...</div>
+        <a class="post-link" href="https://x.com/samuraipips358/status/2134513122321010879" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@BigWaveChartist" data-tickers="" data-gmt="2026-12-20T04:56:32Z">
+      <div class="card-head"><div><strong>@BigWaveChartist</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>同意：週末掃描應找「最強勢股」而非只找型態。先鎖定領導股，再等整理出緊湊進場點。</p>
+        <div class="meta-row"><span>♥ 2 · 👁 556</span></div>
+        <div class="orig-text">This is dead on. Strongest stocks, then snipe entries with tight risk...</div>
+        <a class="post-link" href="https://x.com/BigWaveChartist/status/2134513259101249709" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@BigWaveChartist" data-tickers="" data-gmt="2026-12-20T03:34:19Z">
+      <div class="card-head"><div><strong>@BigWaveChartist</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>寧可錯過底部，也不願在下跌中為每次可能反轉付學費。等更高低點、廣度改善、突破站穩後再加碼。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ89rVnWQAARE2H.jpg" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 16 · 👁 641</span></div>
+        <div class="orig-text">I'm comfortable missing the bottom if it means I haven't spent the decline paying for every possible turn...</div>
+        <a class="post-link" href="https://x.com/BigWaveChartist/status/2134492565667791304" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@AsymTrading" data-tickers="" data-gmt="2026-12-20T03:04:29Z">
+      <div class="card-head"><div><strong>@AsymTrading</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>發布新長文（X Article）。</p>
+        <div class="meta-row"><span>♥ 36 · ↻ 7 · 👁 3.2K</span></div>
+        <div class="orig-text">https://x.com/i/article/2134459465424338944</div>
+        <a class="post-link" href="https://x.com/AsymTrading/status/2134485058627023199" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@wey_how12640" data-tickers="$SPX" data-gmt="2026-12-20T02:28:01Z">
+      <div class="card-head"><div><strong>@wey_how12640</strong> <span class="muted">Wey How</span></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>SPX 雙底？我的風格是待在相對強勢、主題明確的個股，多數已在或接近歷史新高。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ8roz9aIAAM1Ck.png" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 11 · 👁 1.5K</span></div>
+        <div class="orig-text">SPX ~ Double Bottom? Or potential? For my style, I simply stay with stocks with RS and strong theme.</div>
+        <a class="post-link" href="https://x.com/wey_how12640/status/2134475880672158161" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@mwebster1971" data-tickers="" data-gmt="2026-12-20T01:29:47Z">
+      <div class="card-head"><div><strong>@mwebster1971</strong> <span class="muted">Mike Webster</span></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>精簡作業：只保留連續三天上漲日期。做價格先例研究時保持單純，讓價格說話。多數會失敗——研究失敗的最早共同跡象才是優勢。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ8eIaubkAAn8Ff.png" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 134 · ↻ 13 · 👁 5.3K</span></div>
+        <div class="orig-text">To make the homework easier & more relevant... Let the price do the talkin'...</div>
+        <a class="post-link" href="https://x.com/mwebster1971/status/2134461228181586162" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@CFlanders7" data-tickers="" data-gmt="2026-12-20T01:06:50Z">
+      <div class="card-head"><div><strong>@CFlanders7</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>很少連續多天大漲後才買。1%→2% 再突破，與 10%→8% 再突破，情境完全不同。</p>
+        <div class="meta-row"><span>♥ 23 · 👁 1.1K</span></div>
+        <div class="orig-text">Rarely buying a stock up multiple days in a row. Depends on the context...</div>
+        <a class="post-link" href="https://x.com/CFlanders7/status/2134455451102097459" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@LeifSoreide" data-tickers="" data-gmt="2026-12-20T00:27:02Z">
+      <div class="card-head"><div><strong>@LeifSoreide</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>2027 可能更適合成長股交易。2026 價值被過度追捧，成長有機會重新拿回主導。現在就在建觀察名單。</p>
+        <div class="meta-row"><span>♥ 159 · ↻ 9 · 👁 8.5K</span></div>
+        <div class="orig-text">2027 could be a much better year for growth stock trading. Value was overbid in 2026...</div>
+        <a class="post-link" href="https://x.com/LeifSoreide/status/2134445436156907946" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@dvandenbord" data-tickers="$ANT $CSCO $ANET $PLTR $PANW $SPCX $LSCC" data-gmt="2026-12-20T00:00:11Z">
+      <div class="card-head"><div><strong>@dvandenbord</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>週末評論：AI 反彈帶動廣基上漲；領導族群含網通、資安、軟體、生技；$ANT $CSCO $ANET $PLTR $PANW $SPCX $LSCC 等。</p>
+        <div class="meta-row"><span>♥ 10 · 👁 702</span></div>
+        <div class="orig-text">THAT'S A LOT OF GREEN. AI Rebound fuels broad rally... Leaders include $ANT $CSCO $ANET...</div>
+        <a class="post-link" href="https://x.com/dvandenbord/status/2134438679993082300" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@InvestorsLive" data-tickers="$NCTY $TANH $CNEY" data-gmt="2026-12-19T21:04:39Z">
+      <div class="card-head"><div><strong>@InvestorsLive</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>投機股需格外謹慎。週五中概 T12（對多方風險），週四 $CNEY 軋空——正是案例。</p>
+        <div class="meta-row"><span>♥ 12 · ↻ 1 · 👁 6.3K</span></div>
+        <div class="orig-text">3 T12s on China rigs Friday and $CNEY squeeze Thurs. Case in point.</div>
+        <a class="post-link" href="https://x.com/InvestorsLive/status/2134394503536726105" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@CiovaccoCapital" data-tickers="" data-gmt="2026-12-19T21:25:09Z">
+      <div class="card-head"><div><strong>@CiovaccoCapital</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>若這是科技股復甦與新趨勢的開始，永遠有時間逐步建倉。</p>
+        <div class="meta-row"><span>♥ 46 · 👁 4.9K</span></div>
+        <div class="orig-text">If this is the beginning of the tech recovery... there is always time to put money to work and build positions.</div>
+        <a class="post-link" href="https://x.com/CiovaccoCapital/status/2134399664136835120" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@TCMLLC" data-tickers="$QQQ" data-gmt="2026-12-19T20:39:45Z">
+      <div class="card-head"><div><strong>@TCMLLC</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>$QQQ 做出更高低點並帶量突破 21EMA；11/25 Sequential 13 後的結構仍是重要線索。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ7b_lLXgAAxqNe.png" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 8 · 👁 2.1K</span></div>
+        <div class="orig-text">$QQQ Ultimately set up a higher low and pushed out with follow through days...</div>
+        <a class="post-link" href="https://x.com/TCMLLC/status/2134388237640802814" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@TCMLLC" data-tickers="$ANT $SPCX" data-gmt="2026-12-19T20:13:24Z">
+      <div class="card-head"><div><strong>@TCMLLC</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>近幾週只交易 $ANT、$SPCX 與 NQ，本週觀察整理效應。</p>
+        <div class="meta-row"><span>♥ 1 · 👁 79</span></div>
+        <div class="orig-text">I've only been trading ANT SPCX and NQ in the last few weeks...</div>
+        <a class="post-link" href="https://x.com/TCMLLC/status/2134381608371097950" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@AsymTrading" data-tickers="" data-gmt="2026-12-19T20:03:17Z">
+      <div class="card-head"><div><strong>@AsymTrading</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>我不在意你怎麼交易；更在意幫你批判性思考自己的方法。正期望有無數種做法。</p>
+        <div class="meta-row"><span>♥ 59 · 👁 3.9K</span></div>
+        <div class="orig-text">I genuinely don't care how you trade... I'm far more interested in helping you think critically about how you trade.</div>
+        <a class="post-link" href="https://x.com/AsymTrading/status/2134379058314064212" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@GassionGreta" data-tickers="$MRNA" data-gmt="2026-12-19T17:53:50Z">
+      <div class="card-head"><div><strong>@GassionGreta</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>週線上，$MRNA 對 10 週線的遵守清楚可見。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ64zwdXEAA4bm9.jpg" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 3 · 👁 230</span></div>
+        <div class="orig-text">On the weekly, $MRNA's obedience to the 10-week line is clear...</div>
+        <a class="post-link" href="https://x.com/GassionGreta/status/2134346482778337599" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@jackschwager" data-tickers="" data-gmt="2026-12-19T16:07:19Z">
+      <div class="card-head"><div><strong>@jackschwager</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>日內交易總是離停損很近，壓力大。我不想一天八小時坐在螢幕前。— Kristjan Kullamägi</p>
+        <div class="meta-row"><span>♥ 75 · ↻ 6 · 👁 4.8K</span></div>
+        <div class="orig-text">In day trading, you're always very close to your stops... -Kristjan Kullamägi @Qullamaggie</div>
+        <a class="post-link" href="https://x.com/jackschwager/status/2134319676649881726" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@smbcapital" data-tickers="$ANT" data-gmt="2026-12-19T13:05:00Z">
+      <div class="card-head"><div><strong>@smbcapital</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>更好的進場感覺像答案，但真正讓一致性變簡單的是進場之後的管理；以 $ANT 波段單說明。</p>
+        <div class="meta-row"><span>♥ 35 · ↻ 2 · 👁 5.6K</span></div>
+        <div class="orig-text">Better entries feel like the answer, but the trade after the entry is where consistency gets simpler...</div>
+        <a class="post-link" href="https://x.com/smbcapital/status/2134273795565457619" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+    <article class="card" data-author="@MisterLowRisk" data-tickers="" data-gmt="2026-12-19T10:07:44Z">
+      <div class="card-head"><div><strong>@MisterLowRisk</strong></div><span class="time-badge" data-time-label>…</span></div>
+      <div class="card-body">
+        <p>不少有趣個股已在較高量能下創 6 個月或 12 個月新高。</p>
+        <div class="media"><img src="https://pbs.twimg.com/media/HZ5NsEgXkAA0WRQ.png" alt="" loading="lazy" /><img src="https://pbs.twimg.com/media/HZ5N2lIXkAAKYsx.png" alt="" loading="lazy" /></div>
+        <div class="meta-row"><span>♥ 64 · ↻ 7 · 👁 5.3K</span></div>
+        <div class="orig-text">A lot of interesting stocks are already putting in new 6 &or 12 month highs on higher volume...</div>
+        <a class="post-link" href="https://x.com/MisterLowRisk/status/2134229186722296069" target="_blank" rel="noopener">查看原始貼文 →</a>
+      </div>
+    </article>
+  </main>
 
-<details class="account" id="AbaneChan" data-handle="abanechan あばね" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1771189273137651712/3NQ_9eRW.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>あばねちゃん <span class="badge">1</span></h2>
-      <div class="handle">@AbaneChan</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="Claude Visual Studio AI coding github copilot">
-    <div class="post-time-rail">16:23</div>
-    <div class="post-meta"><span>12/18 16:23 GMT</span><span class="stats">♥ 150 · 👁 14K</span></div>
-    <div class="post-content">
-      （日文）直播中提到，直接讓 Claude 看著 Visual Studio UI 去修改原始碼資料夾，自己不用再看或思考程式碼了。也因此解約了 GitHub Copilot。
-      <div class="original">配信で話したけど、VisualStudioのUIを見ながら ソースコードの入ってるフォルダを 直接Claudeに弄らせてるので...</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ1Z_cNaYAAG2NA.jpg" alt="AI coding" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/AbaneChan/status/2133961355762020713" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="Covel" data-handle="covel michael covel" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/1846842184596967424/ngoZi3LD.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Michael Covel <span class="badge">1</span></h2>
-      <div class="handle">@Covel</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="1894 book 書 曾祖母">
-    <div class="post-time-rail">23:22</div>
-    <div class="post-meta"><span>12/18 23:22 GMT</span><span class="stats">♥ 2 · 👁 727</span></div>
-    <div class="post-content">
-      一本挨家挨戶推銷的書。曾祖母收藏的一部分。1894 年。
-      <div class="original">A book sold door to door. Part of my great-grandmother’s collection. 1894.</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ26gYIW8AAeVd1.jpg" alt="old book" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/Covel/status/2134066868726174014" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="Kinfo" data-handle="kinfo" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/2062072910018232320/80pHtTba.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Kinfo <span class="badge">1</span></h2>
-      <div class="handle">@Kinfo</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="Jurn 8M 10M YTD trader">
-    <div class="post-time-rail">21:38</div>
-    <div class="post-meta"><span>12/18 21:38 GMT</span><span class="stats">♥ 12 · 👁 1.1K</span></div>
-    <div class="post-content">
-      Jurn 今年迄今已賺 $8M ✅<br>他能不能做到 $10M 年？理性答案是「不行」。但 Jurn 不是理性交易者。11 月他在 6 天內賺了 $2.7M。
-      <div class="original">$8M YTD for Jurn ✅ Can he have a $10M year? No would be a reasonable answer. Except Jurn is not a reasonable trader.</div>
-    </div>
-    <div class="media">
-      <img src="https://pbs.twimg.com/media/HZ2hFwxWoAASADH.jpg" alt="Jurn" loading="lazy">
-      <img src="https://pbs.twimg.com/media/HZ2hMRzWUAAmkrP.jpg" alt="Jurn2" loading="lazy">
-    </div>
-    <a class="post-link" href="https://x.com/Kinfo/status/2134040706356314217" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-<details class="account" id="GregDuncan_" data-handle="gregduncan_ greg duncan" data-posts="1">
-  <summary>
-    <img src="https://pbs.twimg.com/profile_images/2016897519020888070/ethle7zM.jpg" alt="" loading="lazy">
-    <div class="info">
-      <h2>Greg Duncan <span class="badge">1</span></h2>
-      <div class="handle">@GregDuncan_</div>
-      <div class="count">過去 24 小時 1 則</div>
-    </div>
-  </summary>
-  <div class="post" data-text="訓練 半馬 carlsbad running bike">
-    <div class="post-time-rail">02:21</div>
-    <div class="post-meta"><span>12/19 02:21 GMT</span><span class="stats">♥ 4 · 👁 801</span></div>
-    <div class="post-content">
-      這週訓練很扎實…距離 1/17 Carlsbad 半馬還有 4 週。跑量慢慢加到每週 30-35 英里 + 單車 5-7 小時。
-      <div class="original">solid week of training so far… 4 weeks out from the Carlsbad Half Marathon on 1/17.</div>
-    </div>
-    <div class="media"><img src="https://pbs.twimg.com/media/HZ3jYSoasAAwgCY.jpg" alt="training" loading="lazy"></div>
-    <a class="post-link" href="https://x.com/GregDuncan_/status/2134111808583799287" target="_blank" rel="noopener">查看原始貼文 →</a>
-  </div>
-</details>
-
-</div><!-- /feed -->
-
-<footer>
-  報表產生時間：2026-12-19 · 資料來源：X (Twitter)<br>
-  僅供參考，非投資建議。部分帳號當日無發文已省略。<br>
-  可將此 HTML 加入手機主畫面當 App 使用。<br>
-  <span style="opacity:0.7">快捷：搜尋框 / 點擊 $標的 / 點「淺色」切換主題</span>
-</footer>
-
-<button class="back-top" id="backTop" aria-label="回到頂部">↑</button>
-
+  <footer>
+    報表產生：2026-12-20 · 資料來源：X 公開貼文<br>
+    本報表僅供參考，不構成投資建議 · <a href="https://github.com/pobro/x-daily-report" style="color:var(--accent)">GitHub</a>
+  </footer>
+</div>
 <script>
-(function () {
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const html = document.documentElement;
-  const meta = $('#themeColorMeta');
+  const state = { filterType: null, filterValue: null, query: "", showOrig: false };
+  const cards = [...document.querySelectorAll(".card")];
+  const filterBar = document.getElementById("filterBar");
+  const filterSummary = document.getElementById("filterSummary");
+  const emptyState = document.getElementById("emptyState");
+  const statVisible = document.getElementById("statVisible");
 
-  // --- Theme (more reliable on mobile) ---
-  function applyTheme(theme) {
-    html.setAttribute('data-theme', theme);
-    const btn = $('#btnTheme');
-    if (btn) {
-      btn.textContent = theme === 'light' ? '深色' : '淺色';
-      btn.classList.toggle('active', theme === 'light');
+  function formatGmt8(iso) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    const parts = new Intl.DateTimeFormat("zh-TW", {
+      timeZone: "Asia/Taipei",
+      month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false
+    }).format(d);
+    return parts + " GMT+8";
+  }
+  cards.forEach(card => {
+    const label = card.querySelector("[data-time-label]");
+    if (label) label.textContent = formatGmt8(card.dataset.gmt || "");
+  });
+
+  function applyFilters() {
+    let visibleCount = 0;
+    const q = state.query.trim().toLowerCase();
+    cards.forEach(card => {
+      const author = (card.dataset.author || "").toLowerCase();
+      const tickers = (card.dataset.tickers || "").toLowerCase();
+      const text = card.textContent.toLowerCase();
+      const matchPill = !state.filterValue || (
+        state.filterType === "ticker"
+          ? tickers.includes(state.filterValue.toLowerCase())
+          : author === state.filterValue.toLowerCase()
+      );
+      const matchQuery = !q || text.includes(q);
+      const show = matchPill && matchQuery;
+      card.classList.toggle("hidden", !show);
+      card.classList.toggle("show-orig", state.showOrig);
+      if (show) visibleCount++;
+    });
+    document.querySelectorAll(".pill").forEach(p => {
+      const active = p.dataset.filterType === state.filterType && p.dataset.value === state.filterValue;
+      p.classList.toggle("active", active);
+    });
+    const hasFilter = Boolean(state.filterValue || q);
+    filterBar.classList.toggle("show", hasFilter);
+    if (hasFilter) {
+      const parts = [];
+      if (state.filterValue) parts.push(state.filterValue);
+      if (q) parts.push("關鍵字「" + state.query.trim() + "」");
+      filterSummary.textContent = "目前篩選中：" + parts.join(" + ") + "（符合 " + visibleCount + " 則）";
     }
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f7f9f9' : '#0f1419');
-    try { localStorage.setItem('report-theme', theme); } catch (e) {}
+    statVisible.textContent = visibleCount;
+    emptyState.classList.toggle("show", visibleCount === 0);
   }
 
-  function toggleTheme() {
-    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    applyTheme(next);
-  }
-
-  // init theme
-  let saved = 'dark';
-  try { saved = localStorage.getItem('report-theme') || 'dark'; } catch (e) {}
-  applyTheme(saved);
-
-  $('#btnTheme').addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    toggleTheme();
-  });
-
-  // --- Expand / Collapse ---
-  $('#btnExpand').addEventListener('click', () => $$('details.account').forEach(d => d.open = true));
-  $('#btnCollapse').addEventListener('click', () => $$('details.account').forEach(d => d.open = false));
-
-  // --- Original ---
-  $('#btnOriginal').addEventListener('click', function () {
-    document.body.classList.toggle('show-original');
-    const on = document.body.classList.contains('show-original');
-    this.classList.toggle('active', on);
-    this.textContent = on ? '隱藏原文' : '顯示原文';
-  });
-
-  // --- Back to top ---
-  $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  window.addEventListener('scroll', () => {
-    $('#backTop').classList.toggle('show', window.scrollY > 400);
-  }, { passive: true });
-
-  // --- Tickers ---
-  const tickerCount = {};
-  $$('.tk').forEach(el => {
-    const t = (el.dataset.tk || el.textContent.replace('$', '')).toUpperCase();
-    tickerCount[t] = (tickerCount[t] || 0) + 1;
-  });
-  $$('.post').forEach(p => {
-    const text = (p.dataset.text || '') + ' ' + p.textContent;
-    (text.match(/\$[A-Z]{1,5}\b/g) || []).forEach(m => {
-      const t = m.slice(1);
-      tickerCount[t] = (tickerCount[t] || 0) + 1;
+  document.querySelectorAll(".pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      const same = state.filterType === pill.dataset.filterType && state.filterValue === pill.dataset.value;
+      state.filterType = same ? null : pill.dataset.filterType;
+      state.filterValue = same ? null : pill.dataset.value;
+      applyFilters();
     });
   });
-
-  const sortedTickers = Object.entries(tickerCount).sort((a, b) => b[1] - a[1]).slice(0, 12);
-  const tickerBar = $('#tickerBar');
-  sortedTickers.forEach(([tk, cnt]) => {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'ticker-chip';
-    chip.dataset.tk = tk;
-    chip.innerHTML = '$' + tk + '<span class="cnt">' + cnt + '</span>';
-    chip.addEventListener('click', () => {
-      const active = chip.classList.toggle('active');
-      $$('.ticker-chip').forEach(c => { if (c !== chip) c.classList.remove('active'); });
-      $('#searchInput').value = active ? ('$' + tk) : '';
-      applyFilter();
-    });
-    tickerBar.appendChild(chip);
+  document.getElementById("clearFilterBtn").addEventListener("click", () => {
+    state.filterType = null; state.filterValue = null; state.query = "";
+    document.getElementById("searchInput").value = "";
+    applyFilters();
   });
-
-  document.addEventListener('click', e => {
-    const tkEl = e.target.closest('.tk');
-    if (!tkEl) return;
-    e.preventDefault();
-    const t = (tkEl.dataset.tk || tkEl.textContent.replace('$', '')).toUpperCase();
-    $('#searchInput').value = '$' + t;
-    $$('.ticker-chip').forEach(c => c.classList.toggle('active', c.dataset.tk === t));
-    applyFilter();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById("searchInput").addEventListener("input", e => {
+    state.query = e.target.value; applyFilters();
   });
-
-  // --- Search ---
-  const searchInput = $('#searchInput');
-  let filterTimer;
-  searchInput.addEventListener('input', () => {
-    clearTimeout(filterTimer);
-    filterTimer = setTimeout(applyFilter, 120);
+  document.getElementById("expandAllBtn").addEventListener("click", () => {
+    cards.forEach(c => c.classList.remove("collapsed"));
   });
-
-  function applyFilter() {
-    const q = searchInput.value.trim().toLowerCase();
-    let visiblePosts = 0;
-
-    $$('details.account').forEach(acc => {
-      const handle = (acc.dataset.handle || '').toLowerCase();
-      const posts = $$('.post', acc);
-      let accHasVisible = false;
-
-      posts.forEach(post => {
-        const text = ((post.dataset.text || '') + ' ' + post.textContent).toLowerCase();
-        const match = !q || text.includes(q) || handle.includes(q);
-        post.classList.toggle('hidden', !match);
-        if (match) { accHasVisible = true; visiblePosts++; }
-      });
-
-      acc.classList.toggle('hidden', !accHasVisible);
-      if (accHasVisible && q) acc.open = true;
-    });
-
-    // hide empty day markers
-    $$('.day-marker').forEach(m => {
-      let next = m.nextElementSibling;
-      let hasVisible = false;
-      while (next && !next.classList.contains('day-marker')) {
-        if (next.classList.contains('account') && !next.classList.contains('hidden')) hasVisible = true;
-        next = next.nextElementSibling;
-      }
-      m.style.display = hasVisible ? '' : 'none';
-    });
-
-    $('#statVisible').textContent = visiblePosts;
-    $('#emptyState').classList.toggle('show', visiblePosts === 0);
-
-    const qTk = q.replace('$', '').toUpperCase();
-    $$('.ticker-chip').forEach(c => c.classList.toggle('active', !!q && c.dataset.tk === qTk));
-  }
-
-  // Stats
-  $('#statAccounts').textContent = $$('details.account').length;
-  $('#statPosts').textContent = $$('.post').length;
-  $('#statVisible').textContent = $$('.post').length;
-})();
+  document.getElementById("collapseAllBtn").addEventListener("click", () => {
+    cards.forEach(c => c.classList.add("collapsed"));
+  });
+  document.getElementById("toggleOrigBtn").addEventListener("click", e => {
+    state.showOrig = !state.showOrig;
+    e.currentTarget.classList.toggle("active", state.showOrig);
+    applyFilters();
+  });
+  const themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    themeBtn.textContent = next === "dark" ? "淺色" : "深色";
+  });
 </script>
 </body>
 </html>
