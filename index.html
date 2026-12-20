@@ -34,9 +34,9 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .filter-bar.show{display:flex}
 .stats-bar{margin-top:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
 .stats-bar strong{color:var(--text)}
+.view-tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .layout{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;align-items:start}
-@media (min-width:960px){.layout{grid-template-columns:var(--timeline-w) minmax(0,1fr);gap:20px}.timeline-panel{display:block !important}.card-body p{font-size:1rem}.media{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
-@media (min-width:1200px){.wrap{padding:20px 28px 56px}:root{--timeline-w:260px}}
+@media (min-width:960px){.layout{grid-template-columns:var(--timeline-w) minmax(0,1fr);gap:20px}.timeline-panel{display:block !important}}
 .timeline-panel{display:none;position:sticky;top:calc(88px + var(--safe-top));max-height:calc(100vh - 110px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 12px 18px}
 .timeline-panel .tl-head{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .timeline-panel .tl-head strong{font-size:.9rem;color:var(--accent)}
@@ -52,25 +52,27 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .tl-node .tl-author{display:block;color:var(--text);font-size:.8rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tl-group-label{font-size:.75rem;font-weight:700;color:var(--muted);padding:10px 0 4px 8px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .cards{display:grid;gap:14px;min-width:0}
-.card{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:box-shadow .2s,border-color .2s;min-width:0}
+.card{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);min-width:0}
 .card.hidden{display:none}
 .card.highlight{border-color:var(--accent);box-shadow:0 0 0 3px var(--highlight)}
 .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:10px;align-items:center}
 .card-head-left{display:flex;align-items:center;gap:12px;min-width:0}
+.card-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--border);flex-shrink:0}
-.card-head .name-block{min-width:0}
 .card-head .name-block strong{font-size:1rem;display:block}
 .card-head .muted{color:var(--muted);font-size:.8rem}
-.badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;margin-left:6px;vertical-align:middle}
-.badge-long{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;background:rgba(210,153,34,.18);color:#d29922;border:1px solid rgba(210,153,34,.45);vertical-align:middle}
+.badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;margin-left:6px}
+.badge-long{display:inline-flex;align-items:center;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;background:rgba(210,153,34,.18);color:#d29922;border:1px solid rgba(210,153,34,.45)}
 .long-tip{margin-bottom:10px;padding:8px 12px;border-radius:8px;font-size:.85rem;background:rgba(210,153,34,.12);border:1px solid rgba(210,153,34,.35);color:#d29922}
-.long-body{white-space:normal;line-height:1.7}
+.long-full.hidden,.long-summary.hidden{display:none}
+.long-toggle{margin-top:8px;height:34px}
+.bm-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);font-size:.78rem;cursor:pointer;white-space:nowrap}
+.bm-btn.active,.bm-btn:hover{border-color:#d29922;color:#d29922;background:rgba(210,153,34,.12)}
 .time-badge{color:var(--muted);font-size:.8rem;background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:6px;white-space:nowrap}
 .card-body p{font-size:.95rem;word-break:break-word}
 .meta-row{margin-top:8px;font-size:.8rem;color:var(--muted)}
 .orig-text{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2);font-size:.88rem;color:var(--muted)}
 .card.show-orig .orig-text{display:block}
-.card.collapsed .card-body{display:none}
 .media{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:12px}
 .media:has(> :only-child){grid-template-columns:1fr;max-width:640px}
 .media img{width:100%;max-height:280px;object-fit:cover;background:#000;display:block;border-radius:8px;cursor:zoom-in}
@@ -80,20 +82,15 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line-height:1.7}
 .lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);align-items:center;justify-content:center;flex-direction:column;padding:16px}
 .lightbox.open{display:flex}
-.lightbox img{max-width:min(96vw,1100px);max-height:78vh;object-fit:contain;border-radius:8px;transition:transform .2s;cursor:zoom-out}
-.lightbox img.zoomed{transform:scale(1.45);cursor:zoom-in}
-.lb-caption{margin-top:12px;color:#ccc;font-size:.85rem;text-align:center;max-width:90vw}
+.lightbox img{max-width:min(96vw,1100px);max-height:78vh;object-fit:contain;border-radius:8px}
+.lb-caption{margin-top:12px;color:#ccc;font-size:.85rem;text-align:center}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:1.4rem;cursor:pointer}
-.lb-nav:hover{background:rgba(255,255,255,.28)}
 .lb-prev{left:12px}.lb-next{right:12px}
 .lb-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer}
 .mosaic-tag{display:inline-block;margin-top:4px;font-size:.75rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:2px 8px;border-radius:6px}
 #errorBox{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-border);font-size:.88rem}
 .scroll-fab{position:fixed;right:16px;bottom:calc(20px + var(--safe-bottom));z-index:90;display:flex;flex-direction:column;gap:8px}
-.scroll-fab button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.15rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;opacity:.92;transition:transform .15s,background .15s,border-color .15s}
-.scroll-fab button:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-.scroll-fab button:active{transform:scale(.96)}
-@media (min-width:960px){.scroll-fab{right:24px;bottom:calc(28px + var(--safe-bottom))}}
+.scroll-fab button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.15rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28)}
 </style>
 </head>
 <body>
@@ -111,9 +108,7 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
       <button class="btn" id="themeBtn" type="button">淺色</button>
     </div>
   </header>
-
   <div id="errorBox"></div>
-
   <section class="section">
     <strong class="label">📌 焦點摘要</strong>
     <p id="summaryText"></p>
@@ -121,22 +116,22 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
     <div class="pills" id="tickerPills"></div>
     <div class="pills" id="authorPills" style="margin-top:8px"></div>
   </section>
-
   <div class="filter-bar" id="filterBar">
     <span id="filterSummary">目前篩選中：</span>
     <button class="btn" id="clearFilterBtn" type="button">清除篩選</button>
   </div>
-
   <div class="stats-bar">
     <span>有發文帳號 <strong id="statAccounts">0</strong></span>
     <span>貼文數 <strong id="statPosts">0</strong></span>
     <span>目前顯示 <strong id="statVisible">0</strong></span>
   </div>
-
+  <div class="view-tabs">
+    <button class="btn active" id="viewFeedBtn" type="button">今日報表</button>
+    <button class="btn" id="viewBmBtn" type="button">★ 我的書籤（<span id="bmCount">0</span>）</button>
+  </div>
   <div class="layout">
     <aside class="timeline-panel" id="timelinePanel">
-      <div class="tl-head">
-        <strong>時間軸</strong>
+      <div class="tl-head"><strong>時間軸</strong>
         <div class="tl-mode">
           <button type="button" id="modeTime" class="active">依時間</button>
           <button type="button" id="modeAuthor">依帳號</button>
@@ -145,49 +140,41 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
       <div class="tl-track" id="tlTrack"></div>
     </aside>
     <div style="min-width:0">
-      <div class="empty-state" id="emptyState">找不到符合條件的貼文，請清除篩選或換關鍵字。</div>
+      <div class="empty-state" id="emptyState">找不到符合條件的貼文。</div>
       <main class="cards" id="cardsContainer"></main>
     </div>
   </div>
-
   <footer id="pageFooter"></footer>
 </div>
-
-<div class="scroll-fab" aria-label="快速捲動">
-  <button type="button" id="scrollTopBtn" title="回到最頂端" aria-label="回到最頂端">↑</button>
-  <button type="button" id="scrollBottomBtn" title="前往最底部" aria-label="前往最底部">↓</button>
+<div class="scroll-fab">
+  <button type="button" id="scrollTopBtn" title="回頂">↑</button>
+  <button type="button" id="scrollBottomBtn" title="到底">↓</button>
 </div>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-  <button class="lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
-  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" type="button">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button">‹</button>
   <img id="lbImg" src="" alt="" />
-  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一張">›</button>
+  <button class="lb-nav lb-next" id="lbNext" type="button">›</button>
   <div class="lb-caption" id="lbCaption"></div>
 </div>
-
-<script src="data.js?v=20261220-2e"></script>
-<script src="app.js?v=20261220-2e"></script>
+<script src="data.js?v=20261220-3"></script>
+<script src="app.js?v=20261220-3"></script>
 <script>
 (function(){
-  var box = document.getElementById('errorBox');
-  var meta = document.getElementById('reportMeta');
-  if (!window.REPORT_DATA) {
-    box.style.display = 'block';
-    box.innerHTML = '⚠️ 資料檔 data.js 載入失敗。請強制重新整理。';
-    meta.textContent = '資料載入失敗';
-    return;
-  }
-  if (!document.getElementById('cardsContainer').children.length) {
-    if (meta.textContent.indexOf('載入中') !== -1) {
-      box.style.display = 'block';
-      box.innerHTML = '⚠️ 頁面邏輯未執行完成。請強制重新整理（Ctrl+Shift+R）。';
-    }
-  }
-  var topBtn = document.getElementById('scrollTopBtn');
-  var bottomBtn = document.getElementById('scrollBottomBtn');
-  if (topBtn) topBtn.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  if (bottomBtn) bottomBtn.addEventListener('click', function(){ window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+  var KEY='xreport_bookmarks_v1';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return[];}}
+  function save(list){localStorage.setItem(KEY,JSON.stringify(list));var n=document.getElementById('bmCount');if(n)n.textContent=list.length;}
+  function refresh(){var set={};load().forEach(function(b){set[b.id]=1;});document.querySelectorAll('.bm-btn').forEach(function(btn){var on=!!set[btn.dataset.id];btn.classList.toggle('active',on);btn.textContent=on?'★ 已收藏':'☆ 書籤';});}
+  window.__bindBookmarks=function(root){(root||document).querySelectorAll('.bm-btn').forEach(function(btn){btn.onclick=function(e){e.preventDefault();e.stopPropagation();var id=btn.dataset.id;var list=load();var i=list.findIndex(function(b){return b.id===id;});if(i>=0)list.splice(i,1);else{var post=(window.REPORT_DATA&&REPORT_DATA.posts||[]).find(function(p){return p.id===id;});if(!post)return;list.unshift({id:post.id,handle:post.handle,zh:post.summary||post.zh,fullZh:post.zh,url:post.url,gmt:post.gmt,longForm:!!post.longForm,savedAt:new Date().toISOString()});}save(list);refresh();if(window.__bmView==='bookmarks')showBm();};});refresh();};
+  function showBm(){window.__bmView='bookmarks';var root=document.getElementById('cardsContainer');var list=load();document.getElementById('viewFeedBtn').classList.remove('active');document.getElementById('viewBmBtn').classList.add('active');if(!list.length){root.innerHTML='<div class="empty-state show" style="display:block">尚未收藏。在卡片按「☆ 書籤」即可加入（存在本機瀏覽器）。</div>';document.getElementById('statVisible').textContent='0';return;}root.innerHTML=list.map(function(b){return '<article class="card"><div class="card-head"><div class="name-block"><strong>'+b.handle+(b.longForm?'<span class="badge-long">📖 長文</span>':'')+'</strong></div><button type="button" class="bm-btn active" data-id="'+b.id+'">★ 已收藏</button></div><div class="card-body"><p>'+(b.fullZh||b.zh||'').replace(/\n/g,'<br>')+'</p><a class="post-link" href="'+b.url+'" target="_blank" rel="noopener">查看原始貼文 →</a></div></article>';}).join('');document.getElementById('statVisible').textContent=String(list.length);window.__bindBookmarks(root);}
+  function showFeed(){window.__bmView='feed';document.getElementById('viewFeedBtn').classList.add('active');document.getElementById('viewBmBtn').classList.remove('active');if(typeof renderCards==='function'){renderCards();applyFilters();}else location.reload();}
+  var topBtn=document.getElementById('scrollTopBtn');var bottomBtn=document.getElementById('scrollBottomBtn');
+  if(topBtn)topBtn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  if(bottomBtn)bottomBtn.onclick=function(){window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});};
+  var f=document.getElementById('viewFeedBtn');var b=document.getElementById('viewBmBtn');
+  if(f)f.onclick=showFeed;if(b)b.onclick=showBm;
+  var c=document.getElementById('bmCount');if(c)c.textContent=load().length;
+  setTimeout(function(){if(window.__bindBookmarks)window.__bindBookmarks(document);},80);
 })();
 </script>
 </body>
