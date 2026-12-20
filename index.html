@@ -1,1 +1,173 @@
-PLACEHOLDER
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#0d1117" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<title>每日 X 交易作者追蹤報表 · 2026/12/20</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--surface-2:#1f2630;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--accent-soft:rgba(88,166,255,.14);--warn-bg:rgba(248,81,73,.12);--warn-border:rgba(248,81,73,.45);--radius:12px;--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--timeline-w:240px;--highlight:rgba(88,166,255,.22)}
+[data-theme=light]{--bg:#f6f8fa;--surface:#fff;--surface-2:#eef2f6;--border:#d0d7de;--text:#1f2328;--muted:#57606a;--accent:#0969da;--accent-soft:rgba(9,105,218,.1);--warn-bg:rgba(207,34,46,.08);--warn-border:rgba(207,34,46,.35);--highlight:rgba(9,105,218,.12)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;line-height:1.6;padding-bottom:calc(48px + var(--safe-bottom))}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 20px 48px}
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);position:sticky;top:calc(8px + var(--safe-top));z-index:40}
+.title-group{flex:1 1 220px;min-width:0}
+.title-group h1{margin:0;font-size:1.2rem;line-height:1.3}
+.meta{color:var(--muted);font-size:.85rem;margin-top:2px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:2 1 420px;justify-content:flex-end}
+.btn,.search{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.875rem;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.search{min-width:200px;flex:1 1 220px;max-width:360px;cursor:text}
+.section{margin-top:16px;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.section .label{display:block;margin-bottom:8px;color:var(--accent);font-size:.95rem;font-weight:700}
+.section p{font-size:.95rem;margin:4px 0 0;line-height:1.65}
+.risk-banner{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--warn-bg);border:1px solid var(--warn-border);font-size:.9rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.82rem;white-space:nowrap;cursor:pointer}
+.pill.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.filter-bar{display:none;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent);font-size:.9rem}
+.filter-bar.show{display:flex}
+.stats-bar{margin-top:12px;padding:12px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center}
+.stats-bar strong{color:var(--text)}
+.view-tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;align-items:start}
+@media (min-width:960px){.layout{grid-template-columns:var(--timeline-w) minmax(0,1fr);gap:20px}.timeline-panel{display:block !important}.card-body p{font-size:1rem}.media{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+@media (min-width:1200px){.wrap{padding:20px 28px 56px}:root{--timeline-w:260px}}
+.timeline-panel{display:none;position:sticky;top:calc(88px + var(--safe-top));max-height:calc(100vh - 110px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 12px 18px}
+.timeline-panel .tl-head{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.timeline-panel .tl-head strong{font-size:.9rem;color:var(--accent)}
+.tl-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tl-mode button{font-size:.75rem;padding:7px 4px;border-radius:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer}
+.tl-mode button.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.tl-track{position:relative;padding-left:16px}
+.tl-track::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--border);border-radius:2px}
+.tl-node{position:relative;padding:7px 0 10px 10px;cursor:pointer;font-size:.78rem;color:var(--muted)}
+.tl-node::before{content:"";position:absolute;left:-14px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--border);border:2px solid var(--surface)}
+.tl-node.active{color:var(--accent);font-weight:600}
+.tl-node.active::before{background:var(--accent)}
+.tl-node .tl-author{display:block;color:var(--text);font-size:.8rem}
+.tl-group-label{font-size:.75rem;font-weight:700;color:var(--muted);padding:10px 0 4px 8px;border-bottom:1px solid var(--border)}
+.cards{display:grid;gap:14px}
+.card{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.card.hidden{display:none}
+.card.highlight{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:10px;align-items:center}
+.card-head-left{display:flex;align-items:center;gap:12px}
+.card-head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--border)}
+.badge-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:700;margin-left:6px}
+.badge-long{display:inline-flex;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:600;background:rgba(210,153,34,.18);color:#d29922;border:1px solid rgba(210,153,34,.45)}
+.long-tip{margin-bottom:10px;padding:8px 12px;border-radius:8px;font-size:.85rem;background:rgba(210,153,34,.12);border:1px solid rgba(210,153,34,.35);color:#d29922}
+.long-full.hidden,.long-summary.hidden{display:none}
+.long-toggle{margin-top:8px;height:34px}
+.bm-btn{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--muted);font-size:.78rem;cursor:pointer}
+.bm-btn.active,.bm-btn:hover{border-color:#d29922;color:#d29922;background:rgba(210,153,34,.12)}
+.time-badge{color:var(--muted);font-size:.8rem;background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:6px}
+.card-body p{font-size:.95rem;word-break:break-word}
+.meta-row{margin-top:8px;font-size:.8rem;color:var(--muted)}
+.orig-text{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2);font-size:.88rem;color:var(--muted)}
+.card.show-orig .orig-text{display:block}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin-top:12px}
+.media img{width:100%;max-height:280px;object-fit:cover;background:#000;border-radius:8px;cursor:zoom-in}
+.post-link{display:inline-block;margin-top:10px;font-size:.88rem;color:var(--accent);text-decoration:none}
+.empty-state{display:none;text-align:center;padding:32px;color:var(--muted)}
+.empty-state.show{display:block}
+footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);align-items:center;justify-content:center;flex-direction:column;padding:16px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(96vw,1100px);max-height:78vh;object-fit:contain}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:1.4rem;cursor:pointer}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer}
+.lb-caption{margin-top:12px;color:#ccc}
+.scroll-fab{position:fixed;right:16px;bottom:calc(20px + var(--safe-bottom));z-index:90;display:flex;flex-direction:column;gap:8px}
+.scroll-fab button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.15rem;cursor:pointer}
+#errorBox{display:none;margin-top:14px;padding:12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-border)}
+.mosaic-tag{font-size:.75rem;color:var(--muted);margin-top:4px}
+.muted{color:var(--muted);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="title-group">
+      <h1 id="pageTitle">每日 X 交易作者追蹤報表</h1>
+      <div class="meta" id="reportMeta">載入中…</div>
+    </div>
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="search" placeholder="搜尋帳號／標的／關鍵字…" />
+      <button class="btn" id="expandAllBtn" type="button">全部展開</button>
+      <button class="btn" id="collapseAllBtn" type="button">全部收合</button>
+      <button class="btn" id="toggleOrigBtn" type="button">顯示原文</button>
+      <button class="btn" id="themeBtn" type="button">淺色</button>
+    </div>
+  </header>
+  <div id="errorBox"></div>
+  <section class="section">
+    <strong class="label">📌 焦點摘要</strong>
+    <p id="summaryText"></p>
+    <div class="risk-banner" id="riskBanner"></div>
+    <div class="pills" id="tickerPills"></div>
+    <div class="pills" id="authorPills" style="margin-top:8px"></div>
+  </section>
+  <div class="filter-bar" id="filterBar"><span id="filterSummary"></span><button class="btn" id="clearFilterBtn" type="button">清除篩選</button></div>
+  <div class="stats-bar">
+    <span>有發文帳號 <strong id="statAccounts">0</strong></span>
+    <span>貼文數 <strong id="statPosts">0</strong></span>
+    <span>目前顯示 <strong id="statVisible">0</strong></span>
+  </div>
+  <div class="view-tabs">
+    <button class="btn active" id="viewFeedBtn" type="button">今日報表</button>
+    <button class="btn" id="viewBmBtn" type="button">★ 我的書籤（<span id="bmCount">0</span>）</button>
+  </div>
+  <div class="layout">
+    <aside class="timeline-panel" id="timelinePanel">
+      <div class="tl-head"><strong>時間軸</strong>
+        <div class="tl-mode">
+          <button type="button" id="modeTime" class="active">依時間</button>
+          <button type="button" id="modeAuthor">依帳號</button>
+        </div>
+      </div>
+      <div class="tl-track" id="tlTrack"></div>
+    </aside>
+    <div style="min-width:0">
+      <div class="empty-state" id="emptyState">找不到符合條件的貼文。</div>
+      <main class="cards" id="cardsContainer"></main>
+    </div>
+  </div>
+  <footer id="pageFooter"></footer>
+</div>
+<div class="scroll-fab">
+  <button type="button" id="scrollTopBtn" title="回到頂端">↑</button>
+  <button type="button" id="scrollBottomBtn" title="到最底部">↓</button>
+</div>
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" type="button">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button">‹</button>
+  <img id="lbImg" src="" alt="" />
+  <button class="lb-nav lb-next" id="lbNext" type="button">›</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+<script src="data.js?v=20261220-4"></script>
+<script src="app.js?v=20261220-4"></script>
+<script>
+(function(){
+  // loader guard
+  setTimeout(function(){
+    if (!window.REPORT_DATA) {
+      var box = document.getElementById('errorBox');
+      if (box) {
+        box.style.display = 'block';
+        box.innerHTML = '⚠️ 資料檔 data.js 載入失敗。請強制重新整理（Ctrl+Shift+R 或清除快取）。';
+      }
+    }
+  }, 2500);
+})();
+</script>
+</body>
+</html>
