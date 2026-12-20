@@ -94,6 +94,12 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
 .lb-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:none;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer}
 .mosaic-tag{display:inline-block;margin-top:4px;font-size:.75rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:2px 8px;border-radius:6px}
 #errorBox{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-border);font-size:.88rem}
+/* 浮動：回頂 / 到底 */
+.scroll-fab{position:fixed;right:16px;bottom:calc(20px + var(--safe-bottom));z-index:90;display:flex;flex-direction:column;gap:8px}
+.scroll-fab button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.15rem;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;opacity:.92;transition:transform .15s,background .15s,border-color .15s}
+.scroll-fab button:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.scroll-fab button:active{transform:scale(.96)}
+@media (min-width:960px){.scroll-fab{right:24px;bottom:calc(28px + var(--safe-bottom))}}
 </style>
 </head>
 <body>
@@ -153,6 +159,11 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
   <footer id="pageFooter"></footer>
 </div>
 
+<div class="scroll-fab" aria-label="快速捲動">
+  <button type="button" id="scrollTopBtn" title="回到最頂端" aria-label="回到最頂端">↑</button>
+  <button type="button" id="scrollBottomBtn" title="前往最底部" aria-label="前往最底部">↓</button>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
   <button class="lb-close" id="lbClose" type="button" aria-label="關閉">×</button>
   <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一張">‹</button>
@@ -161,8 +172,8 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
   <div class="lb-caption" id="lbCaption"></div>
 </div>
 
-<script src="data.js?v=20261220-2c"></script>
-<script src="app.js?v=20261220-2c"></script>
+<script src="data.js?v=20261220-2d"></script>
+<script src="app.js?v=20261220-2d"></script>
 <script>
 (function(){
   var box = document.getElementById('errorBox');
@@ -178,6 +189,20 @@ footer{margin-top:32px;color:var(--muted);font-size:.8rem;text-align:center;line
       box.style.display = 'block';
       box.innerHTML = '⚠️ 頁面邏輯未執行完成。請強制重新整理（Ctrl+Shift+R）。';
     }
+  }
+
+  // 回頂 / 到底
+  var topBtn = document.getElementById('scrollTopBtn');
+  var bottomBtn = document.getElementById('scrollBottomBtn');
+  if (topBtn) {
+    topBtn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if (bottomBtn) {
+    bottomBtn.addEventListener('click', function(){
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+    });
   }
 })();
 </script>
