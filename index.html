@@ -1,1 +1,40 @@
-TEMP
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日 X 交易作者追踪報表</title>
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f5f5; color: #333; }
+header { background: #1a1a1a; color: white; padding: 1rem; text-align: center; }
+.container { display: flex; max-width: 1200px; margin: 0 auto; }
+.timeline { width: 220px; background: white; border-right: 1px solid #ddd; padding: 1rem; display: none; }
+@media (min-width: 900px) { .timeline { display: block; } }
+.main { flex: 1; padding: 1rem; }
+.post { background: white; margin: 1rem 0; padding: 1rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+.post img { max-width: 100%; height: auto; border-radius: 4px; margin-top: 0.5rem; }
+.zh { font-size: 1.05em; margin-bottom: 0.5rem; }
+.orig { color: #666; font-size: 0.9em; }
+.meta { font-size: 0.8em; color: #888; margin-top: 0.5rem; }
+.ticker { background: #e0f0ff; color: #0066cc; padding: 0.1rem 0.4rem; border-radius: 3px; font-weight: bold; }
+.summary, .risk { background: #fff; padding: 1rem; margin: 1rem 0; border-left: 4px solid #007acc; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <p id="dateLabel"></p>
+</header>
+<div class="container">
+  <aside class="timeline" id="timeline"></aside>
+  <main class="main">
+    <div class="summary" id="summary"></div>
+    <div class="risk" id="risk"></div>
+    <div id="topTickers"></div>
+    <div id="posts"></div>
+  </main>
+</div>
+<script src="data.js?v=20261223"></script>
+<script src="app.js?v=20261223"></script>
+</body>
+</html>
