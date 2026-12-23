@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tickersEl = document.getElementById('topTickers');
   if (data.meta.topTickers) {
-    tickersEl.innerHTML = '<h3>🔥 熱門標的</h3>' + data.meta.topTickers.map(t => `<span class="ticker">${t.ticker} (${t.count})</span>`).join(' ');
+    tickersEl.innerHTML = '<h3>🔥 熱門標的</h3>' + data.meta.topTickers.map(t => `<span class=\"ticker\">${t.ticker} (${t.count})</span>`).join(' ');
   }
 
   const postsEl = document.getElementById('posts');
@@ -22,17 +22,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const div = document.createElement('div');
     div.className = 'post';
     let html = `<div><strong>${author.displayName}</strong> ${post.handle}</div>`;
-    html += `<div class="zh">${post.zh}</div>`;
-    html += `<div class="orig">${post.orig}</div>`;
+    html += `<div class=\"zh\">${post.zh}</div>`;
+    html += `<div class=\"orig\">${post.orig}</div>`;
     if (post.tickers && post.tickers.length) {
-      html += `<div>${post.tickers.map(t => `<span class="ticker">${t}</span>`).join(' ')}</div>`;
+      html += `<div>${post.tickers.map(t => `<span class=\"ticker\">${t}</span>`).join(' ')}</div>`;
     }
     if (post.images && post.images.length) {
       post.images.forEach(img => {
-        html += `<img src="${img.src}" alt="${img.alt || ''}">`;
+        html += `<img src=\"${img.src}\" alt=\"${img.alt || ''}\">`;
       });
     }
-    html += `<div class="meta">${post.gmt} · ${post.eng} · <a href="${post.url}" target="_blank">原文連結</a></div>`;
+    html += `<div class=\"meta\">${post.gmt} · ${post.eng} · <a href=\"${post.url}\" target=\"_blank\">原文連結</a></div>`;
     div.innerHTML = html;
     postsEl.appendChild(div);
   });
